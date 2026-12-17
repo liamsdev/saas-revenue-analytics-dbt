@@ -1,0 +1,10 @@
+[project]
+name = "saas-revenue-analytics-dbt"
+version = "1.0.0"
+description = "Modern ELT pipeline and SaaS revenue analytics platform built with Python, DuckDB, dbt-core, and Streamlit."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

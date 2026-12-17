@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Bronze layer tables ingested from raw CSV and JSONL files via Python/Parquet."
+    schema: raw
+    tables:
+      - name: accounts
+        description: "Raw B2B SaaS customer accounts."
+      - name: subscriptions
+        description: "Raw subscription lifecycle segments."
+      - name: invoices
+        description: "Raw monthly billing invoices."
+      - name: product_events
+        description: "Raw JSONL product usage telemetry."

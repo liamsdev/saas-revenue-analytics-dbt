@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fct_mrr_monthly
+    description: "Monthly SaaS revenue waterfall, ARR, NRR, GRR, ARPU, and logo churn metrics."
+    columns:
+      - name: revenue_month
+        tests:
+          - unique
+          - not_null
+      - name: ending_mrr_usd
+        tests:
+          - not_null
+      - name: arr_usd
+        tests:
+          - not_null
+      - name: active_customers
+        tests:
+          - not_null
+
+  - name: fct_cohort_retention
+    description: "Monthly signup cohort logo and revenue retention matrix."
+    columns:
+      - name: cohort_month
+        tests:
+          - not_null
+      - name: months_since_signup
+        tests:
+          - not_null
+      - name: logo_retention_pct
+        tests:
+          - not_null
+
+  - name: dim_customer_health
+    description: "Customer 360 dimension combining account attributes, current MRR, paid LTV, and product usage health."
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null
+      - name: health_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Champion", "Healthy", "At Risk", "Churned"]

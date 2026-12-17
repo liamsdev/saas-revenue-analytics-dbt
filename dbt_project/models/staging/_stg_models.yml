@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: "Cleaned, deduplicated B2B customer accounts."
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null
+      - name: segment
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["SMB", "Mid-Market", "Enterprise"]
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["APAC", "North America", "Europe"]
+
+  - name: stg_subscriptions
+    description: "Cleaned, deduplicated subscription plan segments with MRR in USD."
+    columns:
+      - name: subscription_id
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: plan_name
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Starter", "Growth", "Business", "Enterprise"]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["active", "canceled", "upgraded", "downgraded"]
+
+  - name: stg_invoices
+    description: "Cleaned, deduplicated monthly billing invoices."
+    columns:
+      - name: invoice_id
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["paid", "open", "refunded", "void"]
+
+  - name: stg_product_events
+    description: "Cleaned, deduplicated product usage telemetry."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id

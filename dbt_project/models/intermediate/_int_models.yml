@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_subscription_months
+    description: "Active subscription MRR expanded to (account_id, revenue_month) grain."
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+      - name: revenue_month
+        tests:
+          - not_null
+      - name: mrr_usd
+        tests:
+          - not_null
+
+  - name: int_mrr_movements
+    description: "Account-month MRR waterfall classification (new, expansion, contraction, churn, reactivation, retained, inactive)."
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+      - name: revenue_month
+        tests:
+          - not_null
+      - name: movement_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["new", "reactivation", "expansion", "contraction", "churn", "retained", "inactive"]
